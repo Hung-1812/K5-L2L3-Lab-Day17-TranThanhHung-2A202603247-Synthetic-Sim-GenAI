@@ -1,7 +1,45 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+- Model / công cụ: Stable Diffusion XL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0`) + VAE `madebyollin/sdxl-vae-fp16-fix`, chạy bằng `diffusers` trên Google Colab GPU T4 (float16, CPU offload, VAE tiling). Ảnh 1344×768 (16:9), 30 bước, guidance 7.0, seed cố định theo từng ảnh (xem `ai_images/prompts.txt`). 4 prompt mỗi nhóm × 2 seed = 8 ảnh/nhóm.
+- Prompt (ghi các prompt đã dùng): mỗi prompt được rút gọn dưới 77 token vì CLIP cắt phần dư; chủ thể chính đặt đầu câu. Negative prompt chung: `cartoon, illustration, painting, anime, 3d render, cgi, video game, deformed, disfigured, bad anatomy, extra limbs, extra fingers, mutated hands, distorted vehicle, duplicate, text, watermark, logo, timestamp, low quality, oversaturated`.
+  - **G1 – trẻ em xuất hiện từ sau xe buýt đỗ**
+    - g1_01–02: `dashcam photo, Vietnamese schoolboy in white shirt stepping out from behind a parked green city bus, half of his body hidden by the bus, residential street in Hanoi, tube houses, parked motorbikes, overhead wires, afternoon sunlight, realistic`
+    - g1_03–04: `dashcam photo, small Vietnamese girl in school uniform peeking out from behind a parked yellow bus, only head and shoulder visible, school gate, Vietnamese town street, morning light, realistic`
+    - g1_05–06: `dashcam photo, Vietnamese boy running into the road from behind a parked white coach at a bus stop, Ho Chi Minh City street, palm trees, shop fronts, bright noon sunlight, realistic`
+    - g1_07–08: `dashcam photo, two Vietnamese children walking out from behind a parked red city bus, partly hidden by the bus, street food stall, motorbikes, dusk, street lights, Da Nang, realistic`
+  - **G2 – đêm mưa, người băng qua đường**
+    - g2_01–02: `dashcam photo at night, heavy rain, pedestrian in blue plastic raincoat crossing zebra crossing, Hanoi street, wet road reflections, rain drops on windshield, shop signs, streetlights, realistic`
+    - g2_03–04: `dashcam photo at night, rain, woman with black umbrella crossing the road, backlit by car headlights, city bus at the curb, Ho Chi Minh City, wet asphalt, glare, realistic`
+    - g2_05–06: `dashcam photo at night, heavy rain, group of pedestrians in raincoats crossing an intersection, motorbike riders in ponchos waiting, taxi, puddles, neon reflections, Hanoi, realistic`
+    - g2_07–08: `dashcam photo late at night, heavy rain, old man crossing the road between two parked cars, dim streetlight, dark wet road, Hue Vietnam, realistic`
+  - **G3 – ngõ hẹp ban ngày, nhiều người và xe đỗ**
+    - g3_01–02: `dashcam photo, narrow alley in Hanoi, daytime, white sedan parked on the right, elderly woman with shopping bag walking, man on motorbike, tube houses, tangled overhead wires, realistic`
+    - g3_03–04: `dashcam photo, narrow alley market in Saigon, morning, vendors with vegetable baskets, shoppers walking, silver van parked, plastic awnings, realistic`
+    - g3_05–06: `dashcam photo, curved residential alley in Vietnam, midday, red hatchback and black SUV parked in a row, children playing beside the cars, woman sweeping, realistic`
+    - g3_07–08: `dashcam photo, very narrow old alley in Vietnam, late afternoon, white van parked against the wall, three people walking toward camera, yellow walls, tea stall, realistic`
+  - **G4 – sương mù hoặc ngược sáng**
+    - g4_01–02: `dashcam photo, dense morning fog, Vietnamese suburban road, bus ahead with glowing rear lights, cars fading in gray haze, person in conical hat on roadside, low contrast, realistic`
+    - g4_03–04: `dashcam photo, very thick fog, mountain road near Da Lat, man in jacket walking on roadside, oncoming headlights glowing, pine tree silhouettes, realistic`
+    - g4_05–06: `dashcam photo at sunset, driving into low sun, strong lens flare, city bus and cars ahead as silhouettes, pedestrian crossing, Vietnamese city road, hazy orange sky, realistic`
+    - g4_07–08: `dashcam photo, sunrise glare and light mist on a bridge in Vietnam, two people jogging on sidewalk, truck and car ahead, washed out golden light, realistic`
+  - **G5 – giờ tan tầm đông đúc**
+    - g5_01–02: `dashcam photo, evening rush hour traffic jam in Hanoi, city bus in next lane, cars with brake lights, many motorbike riders with helmets, pedestrians on sidewalk, dusk, realistic`
+    - g5_03–04: `dashcam photo, rush hour at big intersection in Ho Chi Minh City, bus, taxi, SUV, many motorbikes, two office workers crossing between cars, billboards, realistic`
+    - g5_05–06: `dashcam photo, morning rush hour in Hanoi, bus at crowded bus stop with people boarding, van and sedan ahead, motorbikes, hazy smog, realistic`
+    - g5_07–08: `dashcam photo, crowded evening street in Da Nang, light rain, tourist coach ahead, cars, motorbike riders in raincoats, street vendor cart, neon reflections, realistic`
+- Số ảnh sinh ra: 40 (8 ảnh × 5 nhóm)            Số ảnh giữ lại: 27 (G1: 4, G2: 5, G3: 6, G4: 6, G5: 6), loại 13 ảnh:
+  - **G1 (loại 4):** g1_01 và g1_02 không có trẻ em, chỉ có người lớn, xe buýt đang chạy chứ không đỗ; g1_01 còn có xe tuk-tuk kiểu Thái. g1_03 là ảnh chân dung bé gái nhìn thẳng vào ống kính, không phải góc dashcam, bảng số trên xe buýt là chữ vô nghĩa. g1_06 không có trẻ em, chỉ có xe buýt trắng đỗ ngang và một người lớn trên vỉa hè.
+  - **G2 (loại 3):** g2_06 người ngồi sau thả một chân chống xuống đường khi xe máy đang chạy, dáng xe hơi méo. g2_07 không có người đi bộ, chỉ có taxi vàng, mưa gần như không thấy. g2_08 không có người, chiếc xe chính là xe cổ có còi hú kiểu xe cảnh sát Mỹ, không hợp bối cảnh Việt Nam.
+  - **G3 (loại 2):** g3_05 và g3_06 không có người đi bộ nào (prompt yêu cầu trẻ em chơi cạnh xe), chỉ có ô tô và xe máy đỗ, thiếu đúng thứ G3 cần.
+  - **G4 (loại 2):** g4_04 chỉ có một đốm đèn pha trong sương, không có vật nào để gán nhãn. g4_05 góc chụp từ trên cao như flycam, không phải dashcam.
+  - **G5 (loại 2):** g5_04 góc nhìn từ cầu vượt cao, không phải dashcam. g5_08 có xe tuk-tuk ba bánh kiểu Thái/Campuchia, bối cảnh không giống Việt Nam.
 - Lỗi thường gặp ở ảnh AI:
+  - **Thiếu đúng chủ thể chính của kịch bản** (7/13 ảnh loại): model vẽ bối cảnh rất đẹp nhưng bỏ quên trẻ em hoặc người đi bộ. G1 khó nhất: chỉ g1_04 thật sự có trẻ bị xe buýt che một phần; các ảnh khác trẻ đứng cạnh hoặc trước xe.
+  - **Không tạo được che khuất theo yêu cầu**: các cụm "half hidden", "only head and shoulder visible" gần như bị bỏ qua; người thường đứng lộ toàn thân.
+  - **Chữ và biển số vô nghĩa** trên bảng hiệu, bảng tuyến xe buýt, biển số xe (gần như ảnh nào cũng có), dù negative prompt đã có `text`.
+  - **Lẫn bối cảnh nước khác**: xe tuk-tuk, xe cảnh sát kiểu Mỹ, xe buýt kiểu Thái/Ấn thay vì xe buýt Việt Nam.
+  - **Góc camera không nhất quán**: vài ảnh chụp từ trên cao; không ảnh nào thấy nắp capo hay kính lái, và chi tiết "rain drops on windshield" không được vẽ.
+  - **Biến dạng nhẹ** ở xe đạp, xe máy và tư thế người ngồi xe (g1_07 có bánh xe đạp bị chồng lên nhau, g2_06 có chân người chống xuống đường), nhưng ít hơn nhiều so với SD 1.5.
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - **Hơn:** bối cảnh Việt Nam thật hơn hẳn (nhà ống, dây điện chằng chịt, chợ ven đường, nón lá, rất nhiều xe máy); người đa dạng về tuổi, giới tính, trang phục, có trẻ em, trong khi CARLA gần như chỉ có một mẫu người lớn; thời tiết đa dạng (mưa rơi thật, sương dày, ngược sáng lúc bình minh/hoàng hôn, khói bụi) trong khi CARLA luôn là đêm + đường ướt; mật độ giao thông cao, đúng kiểu giờ tan tầm, trong khi CARLA chỉ có 0–1 xe.
+  - **Kém:** không có nhãn sẵn (không box, mask, visibility), phải gán tay nên tốn công và dễ sai; không điều khiển chính xác được vị trí và mức che khuất, nên ca quan trọng nhất của S-01 (trẻ ló ra từ sau xe buýt) gần như không sinh được; không có chuỗi frame liên tiếp; góc camera và ống kính không đồng nhất như camera CARLA cố định; ảnh có màu kiểu nhiếp ảnh, quá "đẹp", khác ảnh dashcam thật; có chữ vô nghĩa và chi tiết lai nước khác. Kết luận: ảnh AI hợp để bổ sung độ đa dạng bối cảnh và thời tiết Việt Nam, còn các ca che khuất có kiểm soát vẫn nên tạo bằng CARLA.
